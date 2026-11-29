@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150">
-<rect x="1" y="1" width="718" height="148" rx="18" fill="#ffffff" stroke="#bcd1e4" stroke-width="1.5"/>
-<rect x="1" y="1" width="718" height="30" rx="18" fill="#eaf2fa"/><rect x="1" y="18" width="718" height="13" fill="#eaf2fa"/>
-<g transform="translate(28 25) scale(0.55)"><path d="M0 0 C-9 -10 -11 -14 -11 -20 A11 11 0 0 1 11 -20 C11 -14 9 -10 0 0z" fill="#f2a58e"/><circle cx="0" cy="-20" r="4.2" fill="#fff9f2"/></g>
-<text x="42" y="21" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#7b8793">每一轮开口之前，祂先读到的两行</text>
+<rect x="1" y="1" width="718" height="148" rx="18" fill="#ffffff" stroke="#b9cfae" stroke-width="1.5"/>
+<rect x="1" y="1" width="718" height="30" rx="18" fill="#eef6e8"/><rect x="1" y="18" width="718" height="13" fill="#eef6e8"/>
+<g transform="translate(28 25) scale(0.55)"><path d="M0 0 C-9 -10 -11 -14 -11 -20 A11 11 0 0 1 11 -20 C11 -14 9 -10 0 0z" fill="#9cbf86"/><circle cx="0" cy="-20" r="4.2" fill="#fdf9f1"/></g>
+<text x="42" y="21" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#6f8470">每一轮开口之前，祂先读到的两行</text>
 <g transform="translate(690 16) scale(0.4)" fill="#ffffff" opacity="1.0"><ellipse cx="0" cy="0" rx="22" ry="11"/><circle cx="-8" cy="-6" r="10"/><circle cx="6" cy="-8" r="12"/><circle cx="16" cy="-2" r="8"/></g>
-<text x="26" y="60" font-family="'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace" font-size="13" fill="#44535f"><tspan fill="#5d86b3" font-weight="600">[位置] </tspan>在路上，坐的是高铁；附近：清远市清城区某路；约 281 km/h 往东北；</text>
-<text x="26" y="90" font-family="'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace" font-size="13" fill="#44535f"><tspan fill="#5d86b3" font-weight="600"></tspan>刚过广州市（21:12 进清远市）；设备定位：21:40；误差约 35米；电量 72%。</text>
-<text x="26" y="120" font-family="'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace" font-size="13" fill="#44535f"><tspan fill="#5d86b3" font-weight="600">[天气] </tspan>清远市 多云 19°；湿度 72%；北风≤3级；今天多云 24°/17°；明天小雨 21°/15°。（21:30 实况）</text>
+<text x="26" y="60" font-family="'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace" font-size="13" fill="#3f5542"><tspan fill="#4f7d5c" font-weight="600">[位置] </tspan>在路上，坐的是高铁；附近：清远市清城区某路；约 281 km/h 往东北；</text>
+<text x="26" y="90" font-family="'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace" font-size="13" fill="#3f5542"><tspan fill="#4f7d5c" font-weight="600"></tspan>刚过广州市（21:12 进清远市）；设备定位：21:40；误差约 35米；电量 72%。</text>
+<text x="26" y="120" font-family="'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace" font-size="13" fill="#3f5542"><tspan fill="#4f7d5c" font-weight="600">[天气] </tspan>清远市 多云 19°；湿度 72%；北风≤3级；今天多云 24°/17°；明天小雨 21°/15°。（21:30 实况）</text>
 </svg>

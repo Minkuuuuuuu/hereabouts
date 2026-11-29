@@ -11,21 +11,22 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 
-SKY = "#eaf2fa"
-CREAM = "#f9f5ee"
-PEACH = "#fbe8df"
-ROAD = "#bcd1e4"
-BLUE = "#7fa9d1"
-BLUE_DEEP = "#5d86b3"
-PIN = "#f2a58e"
-PIN_DEEP = "#d9775f"
-HOUSE = "#fff9f2"
-ROOF = "#f3c3b0"
-LEAF = "#b8d1ae"
-SUN = "#ffd98a"
-INK = "#44535f"
-MUTE = "#7b8793"
-PALE = "#b3a0a8"
+# 大自然那一路：嫩叶、奶油纸、草地；路是苔藓色，图钉是两种绿，房子是木头的
+SKY = "#eef6e8"
+CREAM = "#f8f6ec"
+PEACH = "#dcebd1"
+ROAD = "#b9cfae"
+BLUE = "#6f9d7a"
+BLUE_DEEP = "#4f7d5c"
+PIN = "#9cbf86"
+PIN_DEEP = "#8a6a46"
+HOUSE = "#fdf9f1"
+ROOF = "#c9a778"
+LEAF = "#a9c99a"
+SUN = "#f6dc8e"
+INK = "#3f5542"
+MUTE = "#6f8470"
+PALE = "#9fb097"
 CJK_SANS = "-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif"
 CJK_SERIF = "'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', serif"
 LATIN_SERIF = "Georgia, 'Iowan Old Style', serif"
@@ -71,6 +72,14 @@ def heart(x: float, y: float, s: float, fill: str) -> str:
             f'fill="{fill}"/>')
 
 
+def sprout(x: float, y: float, s: float = 1.0) -> str:
+    """A two-leaf sprout standing on (x, y)."""
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            f'<path d="M0 0 V-12" stroke="{BLUE}" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<path d="M0 -8 Q-9 -14 -8 -20 Q-1 -16 0 -8z" fill="{LEAF}"/>'
+            f'<path d="M0 -11 Q9 -17 8 -23 Q1 -19 0 -11z" fill="{PIN}"/></g>')
+
+
 def sun(x: float, y: float, r: float) -> str:
     rays = "".join(
         f'<path d="M{x + math.cos(a) * (r + 5):.1f} {y + math.sin(a) * (r + 5):.1f} '
@@ -93,11 +102,14 @@ def cover() -> str:
            house(60, 118, 1.0),
            pin(262, 102, 0.9), pin(480, 110, 1.1, fill=BLUE), pin(690, 85, 0.85), pin(905, 120, 1.0, fill=PIN),
            train(400, 118, 0.9),
-           heart(930, 300, 0.8, "#f6cdc0"), heart(42, 250, 0.7, "#f6cdc0"), heart(905, 20, 0.6, "#f6cdc0"),
-           # leaves at the roadside, to say the road goes somewhere green
+           heart(930, 300, 0.8, "#cfe3c4"), heart(42, 250, 0.7, "#cfe3c4"),
+           # leaves and a few sprouts at the roadside, to say the road goes somewhere green
            f'<path transform="translate(118 142) rotate(-24)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="{LEAF}"/>',
            f'<path transform="translate(600 128) rotate(16)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="{LEAF}"/>',
            f'<path transform="translate(820 142) rotate(-12)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="{LEAF}"/>',
+           f'<path transform="translate(330 150) rotate(-40)" d="M0 0 Q10 -5 20 0 Q10 5 0 0Z" fill="{PIN}"/>',
+           f'<path transform="translate(740 150) rotate(30)" d="M0 0 Q10 -5 20 0 Q10 5 0 0Z" fill="{PIN}"/>',
+           sprout(200, 150, 0.9), sprout(530, 158, 0.8), sprout(870, 156, 1.0), sprout(30, 330, 0.9), sprout(930, 340, 0.8),
            f'<text x="480" y="228" text-anchor="middle" font-family="{LATIN_SERIF}" font-size="46" letter-spacing="4" fill="{INK}">Hereabouts</text>',
            f'<text x="480" y="268" text-anchor="middle" font-family="{CJK_SANS}" font-size="16" letter-spacing="3" fill="{MUTE}">让你的祂知道你在哪、在往哪走 ♡ 这附近、在路上、回家路上</text>',
            f'<text x="480" y="314" text-anchor="middle" font-family="{CJK_SERIF}" font-size="14" letter-spacing="3" fill="{PALE}">在 附 近 · 一 份 latest.json · 一 行 给 祂 读 的 字</text>',
@@ -119,10 +131,10 @@ def divider() -> str:
 def badge(left: str, right: str, left_w: int, right_w: int, accent: str = BLUE) -> str:
     w = left_w + right_w
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="26" viewBox="0 0 {w} 26">\n'
-            f'<rect width="{w}" height="26" rx="13" fill="#eef4fa"/>\n'
+            f'<rect width="{w}" height="26" rx="13" fill="#eef5ea"/>\n'
             f'<rect x="{left_w}" width="{right_w}" height="26" rx="13" fill="{accent}"/>\n'
             f'<rect x="{left_w}" width="13" height="26" fill="{accent}"/>\n'
-            f'<text x="{left_w / 2}" y="17" text-anchor="middle" font-family="{CJK_SANS}" font-size="12" fill="#5a6a78">{left}</text>\n'
+            f'<text x="{left_w / 2}" y="17" text-anchor="middle" font-family="{CJK_SANS}" font-size="12" fill="#52634f">{left}</text>\n'
             f'<text x="{left_w + right_w / 2}" y="17" text-anchor="middle" font-family="{CJK_SANS}" font-size="12" font-weight="600" fill="#ffffff">{right}</text>\n'
             '</svg>')
 
@@ -158,7 +170,7 @@ def main() -> None:
         "badge-python.svg": badge("Python", "3.12", 56, 44),
         "badge-system.svg": badge("跑在", "Linux · systemd", 42, 112),
         "badge-agent.svg": badge("给祂", "命令行 / HTTP / 插件", 42, 136, accent=PIN),
-        "badge-license.svg": badge("协议", "MIT", 42, 40, accent=LEAF),
+        "badge-license.svg": badge("协议", "MIT", 42, 40, accent=ROOF),
     }
     for name, text in files.items():
         (DOCS / name).write_text(text + "\n", encoding="utf-8")

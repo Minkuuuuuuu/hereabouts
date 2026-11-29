@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="178" height="26" viewBox="0 0 178 26">
-<rect width="178" height="26" rx="13" fill="#eef4fa"/>
-<rect x="42" width="136" height="26" rx="13" fill="#f2a58e"/>
-<rect x="42" width="13" height="26" fill="#f2a58e"/>
-<text x="21.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#5a6a78">给祂</text>
+<rect width="178" height="26" rx="13" fill="#eef5ea"/>
+<rect x="42" width="136" height="26" rx="13" fill="#9cbf86"/>
+<rect x="42" width="13" height="26" fill="#9cbf86"/>
+<text x="21.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#52634f">给祂</text>
 <text x="110.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" font-weight="600" fill="#ffffff">命令行 / HTTP / 插件</text>
 </svg>
