@@ -24,11 +24,17 @@ Hereabouts 是一个自托管的 iCloud Find My 位置采集器。它每分钟�
   - 猜交通工具（`vehicle`）：最高 ≥ 200 km/h 是高铁，≥ 60 是车；定位断了二十分钟以上、再出现时在三百公里外且平均时速 ≥ 300，判为飞机落地并自动开一程（`flight`）。地铁那种断一会儿又在附近出现的，什么都不改。
   - 回家（`homeward`）：以 `places.json` 里名为 `家` / `宿舍` / `home` 的地点为家（可用配置 `home_place_names` 改），离家距离从本程最远处缩回两成且至少 20 公里时判为回家路上，并一直记 `home_km`。
 
-**Hermes 插件（`integrations/hermes-plugin/hereabouts_location/`）**
+**给模型读的那一行**
 
-在每轮模型调用前读 `latest.json`，生成一行 `[位置]`（以及一行 `[天气]`）作为当前轮的上下文。平时是"附近：某路；坐标；设备定位时间；误差；电量"，在路上时是"在路上，坐的是高铁；附近；约 281 km/h 往东北；刚过广州市；一路经过清远市；离家还有约 119 公里"。超过 5 分钟的位置写成"最后已知"，误差大的标"不可靠"，开关关着时什么都不写。默认对所有平台和车道生效，可用环境变量 `HEREABOUTS_PLATFORMS` / `HEREABOUTS_LANES`（逗号分隔）收窄。
+所有接法都输出同一段文字：一行 `[位置]`，有天气时再一行 `[天气]`。平时是"附近：某路；坐标；设备定位时间；误差；电量"，在路上时是"在路上，坐的是高铁；附近；约 281 km/h 往东北；刚过广州市；一路经过清远市；离家还有约 119 公里"。超过 5 分钟的位置写成"最后已知"，误差大的标"不可靠"，开关关着时什么都不输出。
 
-**没有包含的**：开关和地点的管理界面、"进了新的市"这类主动提醒的发送。这些取决于你用的聊天前端；`latest.json` 和 `config.json` 的字段就是接口，下面有说明。
+## 接法，挑一种
+
+1. **命令行**：`python3 context.py` 打印那一两行，`--json` 连快照一起给。在拼提示词之前调一下，把输出塞进去。适合自己写的 bot、脚本、任何能跑子进程的前端。
+2. **本机小接口**：`python3 serve.py [--port 8765] [--token xxx]`，只听 127.0.0.1。`GET /context` 给文字，`GET /latest` 给 JSON，`GET /health` 探活。适合只会发 HTTP 的前端；要出机器就自己套代理。
+3. **Hermes Agent 插件**（`integrations/hermes-plugin/`）：装进 `~/.hermes/plugins/`，每轮模型调用前自动把那一行塞进上下文。默认全平台生效，可用环境变量 `HEREABOUTS_PLATFORMS` / `HEREABOUTS_LANES`（逗号分隔）收窄。这是一个接入示例，不用 Hermes 就看前两种。
+
+**没有包含的**：开关和地点的管理界面、"进了新的市"这类主动提醒的发送。这些取决于你的聊天前端；`latest.json` 和 `config.json` 的字段就是接口，下面有说明。
 
 ## 文件
 
@@ -36,6 +42,8 @@ Hereabouts 是一个自托管的 iCloud Find My 位置采集器。它每分钟�
 |---|---|
 | `collector.py` | 采集器：登录会话、设备采集、坐标、地址、天气、电量、在路上 |
 | `setup-login.py` | 交互式初次登录 / 会话续接 / 重新登录工具 |
+| `context.py` | 打印给模型读的那一行（或 JSON） |
+| `serve.py` | 只听本机的小 HTTP 接口：`/context`、`/latest`、`/health` |
 | `systemd/hereabouts.service` | 独立用户运行，只读代码目录，受限状态目录 |
 | `config.example.json`、`credentials.example.env` | 配置模板，不含账号或设备数据 |
 | `integrations/hermes-plugin/` | Hermes Agent 插件 |
@@ -103,7 +111,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 setup-login.py --self-check
 ```
 
-95 项离线测试，用假会话、内存运输或临时目录，不要求真实凭据。
+100 项离线测试，用假会话、内存运输或临时目录，不要求真实凭据。
 
 ## 已知边界
 
