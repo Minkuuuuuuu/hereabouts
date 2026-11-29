@@ -90,10 +90,17 @@ class SpotLine(unittest.TestCase):
         self.assertIn("一路经过韶关市", exact)
         line = plugin.format_location(snap, NOW, [], "spot")
         self.assertEqual(line, "[位置] 回家路上，坐的是高铁；附近：某某服务区；约 281 km/h 往东北；%s 出发；"
+                               "%s 途经另一座城市；一路已经过 2 座城市；"
                                "离家还有约 119 公里；设备定位：%s；误差约18米；电量 72%%。"
-                         % (plugin._when(NOW - 7200, NOW), plugin._when(NOW - 40, NOW)))
+                         % (plugin._when(NOW - 7200, NOW), plugin._when(NOW - 1800, NOW), plugin._when(NOW - 40, NOW)))
         for city in ("广州", "清远", "韶关"):
             self.assertNotIn(city, line)
+        # a trip still inside its first city: departure only
+        first = dict(travel, left_city=None, entered_city=None, entered_at=None, route=travel["route"][:1])
+        line = plugin.format_location(dict(snap, travel=first), NOW, [], "spot")
+        self.assertNotIn("途经", line)
+        self.assertNotIn("座城市", line)
+        self.assertIn("出发；", line)
 
     def test_spot_weather_has_no_city(self):
         self.assertTrue(plugin.format_weather(SNAP, NOW).startswith("[天气] 广州市 多云 19°；"))
@@ -112,7 +119,13 @@ class SpotLine(unittest.TestCase):
         self.assertEqual(pub["address"], {"spot": "桂花里 7栋"})
         self.assertNotIn("city", pub["weather"])
         self.assertEqual(pub["weather"]["text"], "多云")
-        self.assertEqual(pub["travel"], {"active": True, "speed_kmh": 10.0, "homeward": False, "home_km": 3.2, "vehicle": None})
+        self.assertEqual(pub["travel"], {"active": True, "speed_kmh": 10.0, "homeward": False, "home_km": 3.2, "vehicle": None,
+                                         "cities_passed": 0})
+        two = plugin.public_snapshot(dict(SNAP, travel=dict(travel, entered_at=5.0,
+                                                               route=[{"city": "广州市", "at": 1}, {"city": "清远市", "at": 5}])), "spot")
+        self.assertEqual(two["travel"]["cities_passed"], 1)
+        self.assertEqual(two["travel"]["entered_at"], 5.0)
+        self.assertNotIn("清远", json.dumps(two, ensure_ascii=False))
         self.assertEqual(pub["battery"], SNAP["battery"])
         self.assertEqual(pub["generation"], 5)
         # unchanged inputs: the collector's file is not touched

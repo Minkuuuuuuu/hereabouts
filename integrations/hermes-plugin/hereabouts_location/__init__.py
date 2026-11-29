@@ -49,6 +49,11 @@ def public_snapshot(snapshot: dict | None, reveal: str) -> dict | None:
     if isinstance(travel, dict):
         out["travel"] = {k: v for k, v in travel.items()
                          if k not in ("start_city", "entered_city", "left_city", "route", "end_city", "end_text")}
+        # ``entered_at`` stays, so a front end can still say 「途经另一座城市」 when it changes; this is how
+        # many cities the trip has crossed so far, without their names.
+        route = travel.get("route") if isinstance(travel.get("route"), list) else []
+        names = [s.get("city") for s in route if isinstance(s, dict) and isinstance(s.get("city"), str) and s.get("city")]
+        out["travel"]["cities_passed"] = max(0, len(names) - 1)
     return out
 
 
@@ -186,15 +191,20 @@ def _format_travel(snapshot: dict, travel: dict, addr: dict, lat: float, lon: fl
         if speed >= 1 and travel.get("heading"):
             pace += f" 往{travel['heading']}"
         parts.append(pace)
+    route = travel.get("route") if isinstance(travel.get("route"), list) else []
+    cities = [s.get("city") for s in route if isinstance(s, dict) and isinstance(s.get("city"), str) and s.get("city")]
     if spot_only:
+        # Her 11-29 rule for this tier: no city is ever named, but crossing into another one is still news.
         if isinstance(travel.get("since"), (int, float)):
             parts.append(f"{_when(float(travel['since']), now)} 出发")
+        if travel.get("left_city") and isinstance(travel.get("entered_at"), (int, float)):
+            parts.append(f"{_when(float(travel['entered_at']), now)} 途经另一座城市")
+        if len(cities) > 2:
+            parts.append(f"一路已经过 {len(cities) - 1} 座城市")
     elif travel.get("left_city") and isinstance(travel.get("entered_at"), (int, float)):
         parts.append(f"刚过{travel['left_city']}（{_when(float(travel['entered_at']), now)} 进{travel.get('entered_city') or '下一个市'}）")
     elif travel.get("start_city"):
         parts.append(f"从{travel['start_city']}出发")
-    route = travel.get("route") if isinstance(travel.get("route"), list) else []
-    cities = [s.get("city") for s in route if isinstance(s, dict) and isinstance(s.get("city"), str) and s.get("city")]
     if len(cities) > 2 and not spot_only:
         parts.append("一路经过" + "、".join(cities[1:-1]))
     home_km = travel.get("home_km")
