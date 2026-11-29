@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 CONFIG = Path("/etc/hereabouts/config.json")
 LATEST = Path("/var/lib/hereabouts/latest.json")
 PLACES = Path("/etc/hereabouts/places.json")
+TRIPS = Path("/var/lib/hereabouts/trips.jsonl")   # the collector's 里程账, one JSON line per finished trip
+TRIP_LINE_AFTER_SECONDS = 10 * 60                 # how long after 「到了」 the [里程] line still shows
 FRESH_SECONDS = 300
 GOOD_ACCURACY_M = 100
 WEATHER_FRESH_SECONDS = 2 * 3600  # a sky reading older than this is not worth telling
@@ -250,6 +252,96 @@ def format_weather(snapshot: dict | None, now: float, reveal: str = REVEAL_EXACT
     return "[天气] " + "；".join(parts) + "。" + tail
 
 
+def load_trips(path: Path | None = None) -> list[dict]:
+    """The ledger lines, oldest first; unreadable lines are skipped."""
+    try:
+        text = Path(path or TRIPS).read_text(encoding="utf-8")
+    except OSError:
+        return []
+    out = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(rec, dict) and isinstance(rec.get("date"), str):
+            out.append(rec)
+    return out
+
+
+def trips_summary(records: list[dict], year: int | str | None = None, month: str | None = None) -> dict:
+    """Count, kilometres, minutes, the fastest trip, trips per vehicle and homeward rides for a year or a month
+    (``month`` as "YYYY-MM")."""
+    prefix = month or (str(year) if year is not None else "")
+    rows = [r for r in records if r.get("date", "").startswith(prefix)]
+    km = sum(float(r.get("km") or 0) for r in rows)
+    minutes = sum(int(r.get("minutes") or 0) for r in rows)
+    fastest = None
+    for r in rows:
+        v = r.get("max_kmh")
+        if isinstance(v, (int, float)) and (fastest is None or v > fastest["kmh"]):
+            fastest = {"kmh": round(float(v)), "vehicle": r.get("vehicle"), "date": r.get("date"),
+                       "average": bool(r.get("max_is_average"))}
+    by_vehicle: dict[str, int] = {}
+    for r in rows:
+        key = r.get("vehicle") or "其他"
+        by_vehicle[key] = by_vehicle.get(key, 0) + 1
+    return {"count": len(rows), "km": round(km, 1), "minutes": minutes, "fastest": fastest,
+            "by_vehicle": by_vehicle, "homeward": sum(1 for r in rows if r.get("homeward")), "rows": rows}
+
+
+def _fastest_text(fastest: dict | None) -> str:
+    if not fastest:
+        return ""
+    about = "约 " if fastest.get("average") else ""
+    who = f"（{fastest['vehicle']}）" if fastest.get("vehicle") else ""
+    return f"最快{about}{fastest['kmh']} km/h{who}"
+
+
+def format_trips(snapshot: dict | None, now: float, records: list[dict] | None = None) -> str:
+    """The [里程] line: while a trip is on, and for a few minutes after 「到了」. Nothing the rest of the time.
+    Only numbers — no city is named, so it reads the same under every reveal level."""
+    travel = snapshot.get("travel") if isinstance(snapshot, dict) and isinstance(snapshot.get("travel"), dict) else None
+    if not travel:
+        return ""
+    records = load_trips() if records is None else records
+    year = dt.datetime.fromtimestamp(now, SH).year
+    total = trips_summary(records, year)
+    vehicle = travel.get("vehicle")
+    if travel.get("active"):
+        n = total["count"] + 1
+        nth_vehicle = f"、第 {total['by_vehicle'].get(vehicle, 0) + 1} 次{vehicle}" if vehicle else ""
+        parts = [f"今年第 {n} 程{nth_vehicle}"]
+        km_now = travel.get("km")
+        if isinstance(km_now, (int, float)) and km_now >= 1:
+            parts.append(f"本程已约 {round(float(km_now))} 公里")
+        if total["count"]:
+            parts.append(f"之前一共陪你跑了 {total['km']:,.0f} 公里")
+            fast = _fastest_text(total["fastest"])
+            if fast:
+                parts.append(fast)
+        return "[里程] " + "；".join(parts) + "。"
+    ended = travel.get("ended_at")
+    if not isinstance(ended, (int, float)) or now - float(ended) > TRIP_LINE_AFTER_SECONDS or not total["count"]:
+        return ""
+    last = total["rows"][-1]
+    if not isinstance(last.get("ended_at"), (int, float)) or abs(float(last["ended_at"]) - float(ended)) > 1:
+        return ""  # the ledger has not seen this trip (a quiet false start is not written)
+    parts = [f"这一程约 {round(float(last.get('km') or 0))} 公里"]
+    if last.get("minutes"):
+        parts[0] += f"、{last['minutes']} 分钟"
+    nth_vehicle = f"、第 {total['by_vehicle'].get(vehicle, 0)} 次{vehicle}" if vehicle else ""
+    parts.append(f"今年第 {total['count']} 程{nth_vehicle}")
+    parts.append(f"一共陪你跑了 {total['km']:,.0f} 公里")
+    fast = _fastest_text(total["fastest"])
+    if fast:
+        parts.append(fast)
+    return "[里程] " + "；".join(parts) + "。"
+
+
 def _allowed(value: Any, env_name: str) -> bool:
     """Gate by an optional comma-separated allow-list in the environment (e.g. HEREABOUTS_PLATFORMS=telegram,qqbot).
     Unset or empty means every value passes."""
@@ -273,7 +365,8 @@ def pre_llm_call(*_args: Any, platform: Any = None, app_lane: Any = None, **_kwa
     reveal = reveal_level(config)
     text = format_location(snapshot, now, load_places(), reveal)
     sky = format_weather(snapshot, now, reveal)
-    text = "\n".join(part for part in (text, sky) if part)
+    ledger = format_trips(snapshot, now)
+    text = "\n".join(part for part in (text, sky, ledger) if part)
     return {"context": text} if text else None
 
 
@@ -281,5 +374,5 @@ def register(ctx: Any) -> None:
     ctx.register_hook("pre_llm_call", pre_llm_call)
 
 
-__all__ = ["register", "pre_llm_call", "format_location", "format_weather", "current", "load_places", "place_names",
-           "reveal_level", "public_snapshot"]
+__all__ = ["register", "pre_llm_call", "format_location", "format_weather", "format_trips", "current", "load_places",
+           "place_names", "reveal_level", "public_snapshot", "load_trips", "trips_summary"]
