@@ -875,7 +875,7 @@ def resume(config: dict) -> int:
         print(f"登录成功。Find My 服务器：{host or '未知'}（{'经全球边缘' if routed else '直连'}）", flush=True)
         if config.get("icloud_edge") == "global" and host.endswith(".icloud.com.cn") and not routed:
             _save_resume_diagnostic(stage, host, routed, None)
-            print("这个 Find My 服务器不在已验证的全球边缘范围内，为免直连超时，先停下，没有发请求。把上一行告诉 Codex。")
+            print("这个 Find My 服务器不在已验证的全球边缘范围内，为免直连超时，先停下，没有发请求。把上一行贴回给协助你的人或 AI。")
             return 7
         print("正在读取设备列表……", flush=True)
         for device_id, device in api.devices.devices.items():
