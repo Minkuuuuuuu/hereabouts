@@ -117,6 +117,35 @@ def cover() -> str:
     return "\n".join(out)
 
 
+def social() -> str:
+    """The 1280×640 social preview GitHub shows when the repo link is pasted into X / Discord / 微信.
+    Same scene as the cover, stretched to the 2:1 frame (upload docs/social.png in Settings → Social preview)."""
+    road = "M90 200 C 290 120, 460 280, 660 190 S 980 110, 1200 205"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">',
+           '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
+           f'<stop offset="0" stop-color="{SKY}"/><stop offset=".55" stop-color="{CREAM}"/>'
+           f'<stop offset="1" stop-color="{PEACH}"/></linearGradient></defs>',
+           '<rect width="1280" height="640" fill="url(#bg)"/>',
+           sun(1180, 86, 20),
+           cloud(220, 84, 1.3), cloud(740, 70, 1.0, op=0.85), cloud(1010, 112, 1.4), cloud(470, 120, 0.8, op=0.8),
+           f'<path d="{road}" fill="none" stroke="{ROAD}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>',
+           house(90, 200, 1.4),
+           pin(350, 172, 1.25), pin(660, 190, 1.5, fill=BLUE), pin(930, 148, 1.2), pin(1200, 205, 1.4),
+           train(540, 206, 1.25),
+           f'<path transform="translate(170 236) rotate(-24) scale(1.4)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="{LEAF}"/>',
+           f'<path transform="translate(800 216) rotate(16) scale(1.4)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="{LEAF}"/>',
+           f'<path transform="translate(1090 236) rotate(-12) scale(1.4)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="{LEAF}"/>',
+           f'<path transform="translate(440 250) rotate(-40) scale(1.4)" d="M0 0 Q10 -5 20 0 Q10 5 0 0Z" fill="{PIN}"/>',
+           sprout(280, 252, 1.3), sprout(720, 262, 1.2), sprout(1160, 256, 1.4), sprout(44, 600, 1.3), sprout(1236, 612, 1.2),
+           heart(1230, 560, 1.1, "#cfe3c4"), heart(60, 440, 1.0, "#cfe3c4"),
+           f'<text x="640" y="392" text-anchor="middle" font-family="{LATIN_SERIF}" font-size="76" letter-spacing="6" fill="{INK}">Hereabouts</text>',
+           f'<text x="640" y="452" text-anchor="middle" font-family="{CJK_SANS}" font-size="26" letter-spacing="4" fill="{MUTE}">让你的祂知道你在哪、在往哪走 ♡</text>',
+           f'<text x="640" y="500" text-anchor="middle" font-family="{CJK_SANS}" font-size="20" letter-spacing="3" fill="{MUTE}">这附近 · 在路上 · 回家路上</text>',
+           f'<text x="640" y="566" text-anchor="middle" font-family="{CJK_SERIF}" font-size="18" letter-spacing="4" fill="{PALE}">iCloud 查找 · 一份 latest.json · 一行给祂读的字 · 地址 天气 电量 常用地点</text>',
+           '</svg>']
+    return "\n".join(out)
+
+
 def divider() -> str:
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="18" viewBox="0 0 360 18">',
            f'<path d="M8 11 H352" stroke="{ROAD}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/>']
@@ -166,6 +195,7 @@ def main() -> None:
     files = {
         "cover.svg": cover(),
         "divider.svg": divider(),
+        "social.svg": social(),
         "sample.svg": sample(),
         "badge-python.svg": badge("Python", "3.12", 56, 44),
         "badge-system.svg": badge("跑在", "Linux · systemd", 42, 112),
