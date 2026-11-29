@@ -36,9 +36,12 @@ def load_formatter(config: Path | None = None, latest: Path | None = None, place
 def build(mod, now: float | None = None) -> dict:
     """{"context": "<lines>", "snapshot": <latest.json view or None>}; context is "" when location is off."""
     now = time.time() if now is None else now
-    snapshot = mod.current(mod._load(mod.CONFIG), mod._load(mod.LATEST))
-    parts = [mod.format_location(snapshot, now, mod.load_places()), mod.format_weather(snapshot, now)]
-    return {"context": "\n".join(p for p in parts if p), "snapshot": snapshot or None}
+    config = mod._load(mod.CONFIG)
+    snapshot = mod.current(config, mod._load(mod.LATEST))
+    reveal = mod.reveal_level(config)
+    parts = [mod.format_location(snapshot, now, mod.load_places(), reveal), mod.format_weather(snapshot, now, reveal)]
+    # The snapshot leaves through the same gate as the line: under reveal=spot it carries no coordinates or cities.
+    return {"context": "\n".join(p for p in parts if p), "snapshot": mod.public_snapshot(snapshot, reveal) or None}
 
 
 def main(argv: list[str] | None = None) -> int:

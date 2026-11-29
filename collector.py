@@ -394,7 +394,8 @@ def poll_once(config: dict, previous: dict | None, now: float,
               home: dict | None = None) -> dict:
     """One poll. ``fetch`` returns the raw Find My location dict or device content dict (with 'location' key);
     ``geocode`` -> address text (and, when it is the AMap one, leaves the district code on ``geocode.last_adcode``,
-    its name on ``geocode.last_district`` and the city on ``geocode.last_city``); ``weather(lat, lon, forecast=)``
+    its name on ``geocode.last_district``, the city on ``geocode.last_city`` and the smallest named place on
+    ``geocode.last_spot``); ``weather(lat, lon, forecast=)``
     -> the sky over the point, asked only when the stored one is stale and only once the district is known;
     ``travel_switch`` is the client's 在路上 switch from the live config and ``home`` the home place from
     places.json (see ``_travel_step``)."""
@@ -443,7 +444,8 @@ def poll_once(config: dict, previous: dict | None, now: float,
                         "queried_at": now, "retry_at": 0, "error": None,
                         "adcode": getattr(geocode, "last_adcode", None),
                         "district": getattr(geocode, "last_district", None),
-                        "city": getattr(geocode, "last_city", None)}
+                        "city": getattr(geocode, "last_city", None),
+                        "spot": getattr(geocode, "last_spot", None)}
             except Exception as exc:  # noqa: BLE001 - coordinates stay valid without an address
                 addr.update(retry_at=now + ADDRESS_RETRY, error="geocode_failed:" + type(exc).__name__)
             snap["address"] = addr
@@ -536,9 +538,12 @@ def amap_geocoder(key: str) -> Callable[[float, float, str], str]:
         if crs == "wgs84":
             loc = _amap_get("assistant/coordinate/convert", {"locations": loc, "coordsys": "gps"}, key)["locations"]
             loc = loc.split(";")[0]
-        regeo = _amap_get("geocode/regeo", {"location": loc, "extensions": "base"}, key)
-        text = regeo.get("regeocode", {}).get("formatted_address")
-        component = regeo.get("regeocode", {}).get("addressComponent") or {}
+        # ``extensions=all`` costs the same call and adds the small names (building, 小区, nearby POIs) that
+        # the ``spot`` field is picked from; see pick_spot.
+        regeo = _amap_get("geocode/regeo", {"location": loc, "extensions": "all"}, key)
+        regeocode = regeo.get("regeocode") if isinstance(regeo.get("regeocode"), dict) else {}
+        text = regeocode.get("formatted_address")
+        component = regeocode.get("addressComponent") or {}
         adcode = component.get("adcode") if isinstance(component, dict) else None
         geocode.last_adcode = str(adcode) if isinstance(adcode, str) and adcode.isdigit() else None
         district = (component.get("district") or component.get("city")) if isinstance(component, dict) else None
@@ -546,8 +551,51 @@ def amap_geocoder(key: str) -> Callable[[float, float, str], str]:
         # AMap gives 直辖市 an empty ``city`` ([]) and the name under ``province``.
         city = (component.get("city") or component.get("province")) if isinstance(component, dict) else None
         geocode.last_city = str(city)[:24] if isinstance(city, str) and city else None
+        geocode.last_spot = pick_spot(regeocode)
         return text if isinstance(text, str) else ""
     return geocode
+
+
+SPOT_POI_MAX_M = 50
+
+
+def _amap_str(value: Any) -> str | None:
+    """AMap writes a missing string as ``[]``; only a non-empty str counts."""
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def pick_spot(regeocode: Any) -> str | None:
+    """The smallest named place at the fix, without any of the hierarchy above it.
+
+    Ladder: building → 小区 / area of interest → a POI within SPOT_POI_MAX_M → street / 街道.
+    Never the province, city, district or house number — this is what the ``reveal: spot`` setting hands
+    to the model, so a reader of that line learns "桂花里 7栋" but not which city it stands in.
+    """
+    if not isinstance(regeocode, dict):
+        return None
+    component = regeocode.get("addressComponent") if isinstance(regeocode.get("addressComponent"), dict) else {}
+    building = _amap_str((component.get("building") or {}).get("name")) if isinstance(component.get("building"), dict) else None
+    area = _amap_str((component.get("neighborhood") or {}).get("name")) if isinstance(component.get("neighborhood"), dict) else None
+    if not area:
+        for aoi in regeocode.get("aois") or []:
+            if isinstance(aoi, dict) and _amap_str(aoi.get("name")):
+                area = _amap_str(aoi["name"])
+                break
+    if building and area and area not in building:
+        return f"{area} {building}"[:40]
+    if building or area:
+        return (building or area)[:40]
+    nearest = None
+    for poi in regeocode.get("pois") or []:
+        if not isinstance(poi, dict) or not _amap_str(poi.get("name")):
+            continue
+        dist = _num(poi.get("distance"))
+        if dist is not None and dist <= SPOT_POI_MAX_M and (nearest is None or dist < nearest[0]):
+            nearest = (dist, _amap_str(poi["name"]))
+    if nearest:
+        return nearest[1][:40]
+    street = component.get("streetNumber") if isinstance(component.get("streetNumber"), dict) else {}
+    return _amap_str(street.get("street")) or _amap_str(component.get("township"))
 
 
 # WMO weather codes (what Open-Meteo reports) in AMap's own words, so the downstream line and the
