@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="82" height="26" viewBox="0 0 82 26">
-<rect width="82" height="26" rx="13" fill="#eef5ea"/>
-<rect x="42" width="40" height="26" rx="13" fill="#c9a778"/>
-<rect x="42" width="13" height="26" fill="#c9a778"/>
-<text x="21.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#52634f">协议</text>
-<text x="62.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" font-weight="600" fill="#ffffff">MIT</text>
-</svg>

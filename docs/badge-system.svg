@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="154" height="26" viewBox="0 0 154 26">
-<rect width="154" height="26" rx="13" fill="#eef5ea"/>
-<rect x="42" width="112" height="26" rx="13" fill="#6f9d7a"/>
-<rect x="42" width="13" height="26" fill="#6f9d7a"/>
-<text x="21.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#52634f">跑在</text>
-<text x="98.0" y="17" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="12" font-weight="600" fill="#ffffff">Linux · systemd</text>
-</svg>
