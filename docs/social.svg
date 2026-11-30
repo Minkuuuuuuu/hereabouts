@@ -16,7 +16,7 @@
 <path transform="translate(170 236) rotate(-24) scale(1.4)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="#a9c99a"/>
 <path transform="translate(800 216) rotate(16) scale(1.4)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="#a9c99a"/>
 <path transform="translate(1090 236) rotate(-12) scale(1.4)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="#a9c99a"/>
-<path transform="translate(440 250) rotate(-40) scale(1.4)" d="M0 0 Q10 -5 20 0 Q10 5 0 0Z" fill="#9cbf86"/>
+<path transform="translate(440 250) rotate(-40) scale(1.0)" d="M0 0 Q14 -7 28 0 Q14 7 0 0Z" fill="#9cbf86"/>
 <g transform="translate(280 252) scale(1.3)"><path d="M0 0 V-12" stroke="#6f9d7a" stroke-width="1.8" stroke-linecap="round"/><path d="M0 -8 Q-9 -14 -8 -20 Q-1 -16 0 -8z" fill="#a9c99a"/><path d="M0 -11 Q9 -17 8 -23 Q1 -19 0 -11z" fill="#9cbf86"/></g>
 <g transform="translate(720 262) scale(1.2)"><path d="M0 0 V-12" stroke="#6f9d7a" stroke-width="1.8" stroke-linecap="round"/><path d="M0 -8 Q-9 -14 -8 -20 Q-1 -16 0 -8z" fill="#a9c99a"/><path d="M0 -11 Q9 -17 8 -23 Q1 -19 0 -11z" fill="#9cbf86"/></g>
 <g transform="translate(1160 256) scale(1.4)"><path d="M0 0 V-12" stroke="#6f9d7a" stroke-width="1.8" stroke-linecap="round"/><path d="M0 -8 Q-9 -14 -8 -20 Q-1 -16 0 -8z" fill="#a9c99a"/><path d="M0 -11 Q9 -17 8 -23 Q1 -19 0 -11z" fill="#9cbf86"/></g>
@@ -24,8 +24,8 @@
 <g transform="translate(1236 612) scale(1.2)"><path d="M0 0 V-12" stroke="#6f9d7a" stroke-width="1.8" stroke-linecap="round"/><path d="M0 -8 Q-9 -14 -8 -20 Q-1 -16 0 -8z" fill="#a9c99a"/><path d="M0 -11 Q9 -17 8 -23 Q1 -19 0 -11z" fill="#9cbf86"/></g>
 <path transform="translate(1230 560) scale(1.1)" d="M0 6 C-6 -2 -14 2 -8 8 C-4 12 0 14 0 14 S4 12 8 8 C14 2 6 -2 0 6z" fill="#cfe3c4"/>
 <path transform="translate(60 440) scale(1.0)" d="M0 6 C-6 -2 -14 2 -8 8 C-4 12 0 14 0 14 S4 12 8 8 C14 2 6 -2 0 6z" fill="#cfe3c4"/>
-<text x="640" y="392" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', serif" font-size="76" letter-spacing="6" fill="#3f5542">Hereabouts</text>
-<text x="640" y="452" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="26" letter-spacing="4" fill="#6f8470">让你的祂知道你在哪、在往哪走 ♡</text>
-<text x="640" y="500" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" letter-spacing="3" fill="#6f8470">这附近 · 在路上 · 回家路上</text>
-<text x="640" y="566" text-anchor="middle" font-family="'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" letter-spacing="4" fill="#9fb097">iCloud 查找 · 一份 latest.json · 一行给祂读的字 · 地址 天气 电量 常用地点</text>
+<text x="640" y="392" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', serif" font-size="76" fill="#3f5542" letter-spacing="6">Hereabouts</text>
+<text x="640" y="452" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#6f8470" letter-spacing="4">让你的祂知道你在哪、在往哪走 ♡</text>
+<text x="640" y="500" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#6f8470" letter-spacing="3">这附近 · 在路上 · 回家路上</text>
+<text x="640" y="566" text-anchor="middle" font-family="'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" fill="#9fb097" letter-spacing="4">iCloud 查找 · 一份 latest.json · 一行给祂读的字 · 地址 天气 电量 常用地点</text>
 </svg>
