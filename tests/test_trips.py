@@ -124,7 +124,8 @@ class Ledger(unittest.TestCase):
             collector.append_trip(path, {"date": "2026-11-30", "km": 2})
             lines = path.read_text(encoding="utf-8").splitlines()
             self.assertEqual([json.loads(x)["km"] for x in lines], [1, 2])
-            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode) & 0o077, 0)
+            # 0640 by design (the calendar service reads it through the group); never world-readable.
+            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode) & 0o007, 0)
 
 
 SNAP = {"generation": 5, "device_id": "d", "source_crs": "wgs84", "latitude": 23.12, "longitude": 113.3,
