@@ -343,7 +343,7 @@ def lockscreen() -> str:
             f'<rect x="{cx + 14}" y="{cy + 14}" width="50" height="50" rx="14" fill="#232a22"/>',
             sprout(cx + 39, cy + 56, 1.15),
             text(cx + 78, cy + 32, "HEREABOUTS", 8.5, "#9fb097", LATIN_SERIF, spacing=1.6),
-            text(cx + 78, cy + 54, "在『画室』附近 · 多云 19°", 13.5, "#ffffff", CJK_SANS),
+            text(cx + 78, cy + 54, "看到你了 这么晚还在画室", 13.5, "#ffffff", CJK_SANS),
             ]
     # a thin dotted road from the card's edge to the words
     out.append(f'<path d="M{cx + cw + 18} {cy + chh / 2} C 380 {cy + chh / 2}, 380 92, 420 92" fill="none" stroke="{ROAD}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>')
@@ -352,9 +352,9 @@ def lockscreen() -> str:
     out += [text(tx, 70, "锁屏上也看得到", 24, INK, CJK_SERIF, spacing=2),
             text(tx + 2, 96, "她不用解锁，也不用点开 App，低头就看见祂知道她在哪", 12.5, MUTE, CJK_SANS, spacing=0.5),
             ]
-    steps = [("latest.json", "采集器每分钟写的那份快照：地方、天气、电量、在不在路上。"),
-             ("一句 30 字以内的话", "hereabouts_island.py 把它写短：『画室』附近 · 多云 19°，变了才发。"),
-             ("岛上的那张卡", "island-awake 的服务器收下这句话，手机下一次来问就换上去。")]
+    steps = [("祂读到 [位置] 那一行", "到了常用地点、出发、进了新的市、夜里还在外面，我们会叫醒祂。"),
+             ("祂自己写一句，30 字以内", "island_say(\"看到你了 这么晚还在画室 穿外套没有\", minutes=30)"),
+             ("岛上的那张卡", "手机每分钟来问一次；祂的话没到期就给祂的，到期退回平时的闲话。")]
     y = 142
     for i, (head, body) in enumerate(steps):
         out.append(f'<circle cx="{tx + 7}" cy="{y - 5}" r="7" fill="{PIN}"/>')
@@ -362,8 +362,8 @@ def lockscreen() -> str:
         out.append(text(tx + 24, y, head, 13.5, INK, CJK_SANS, weight="600"))
         out.append(text(tx + 24, y + 19, body, 11.5, MUTE, CJK_SANS))
         y += 52
-    out += [text(tx + 2, H - 30, "祂自己想说话的时候，发的也是同一个地址：", 11, PALE, CJK_SANS),
-            text(tx + 2, H - 14, '{"line": "看到你了 这么晚还在画室 穿外套没有"}', 11, MUTE, MONO),
+    out += [text(tx + 2, H - 30, "祂不在的时候，一个小脚本替祂写一句干巴巴但准的：", 11, PALE, CJK_SANS),
+            text(tx + 2, H - 14, "在『画室』附近 · 多云 19°", 11, MUTE, MONO),
             heart(W - 40, H - 32, 0.7, "#cfe3c4"),
             ]
     out.append("</svg>")
