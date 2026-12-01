@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the README decorations into docs/ (the postcard, her day, the ticket stub, the social preview).
+"""Draw the README decorations into docs/ (the postcard, her day, the ticket stub, the lock screen, the social preview).
 
 Everything is plain SVG written by hand here — no fonts, no images, nothing borrowed.
 Re-run after changing a colour or a word:  python3 tools/make_docs_art.py
@@ -307,6 +307,69 @@ def ticket() -> str:
     return "\n".join(out)
 
 
+def lockscreen() -> str:
+    """The top of a phone: the island pill, the clock, and the lock-screen card carrying this minute's line.
+    Beside it, the three steps from latest.json to the island. The sprout on the island is ours, not a character."""
+    W, H = 880, 330
+    ink_dark, pill_fill = "#2d3a2e", "#161815"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+           '<defs>'
+           '<linearGradient id="wall" x1="0" y1="0" x2="0.3" y2="1">'
+           f'<stop offset="0" stop-color="{SKY}"/><stop offset="1" stop-color="{PEACH}"/></linearGradient>'
+           '<clipPath id="phone"><rect x="34" y="24" width="300" height="400" rx="44"/></clipPath>'
+           '</defs>',
+           f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="{PAPER}" stroke="{ROAD}" stroke-width="1.2"/>',
+           # the phone, cut by the bottom of the card
+           '<g clip-path="url(#phone)">',
+           '<rect x="34" y="24" width="300" height="400" rx="44" fill="url(#wall)"/>',
+           cloud(96, 70, 0.7, op=0.9), cloud(280, 96, 0.55, op=0.8), sun(300, 58, 10),
+           leaf(70, 300, -24, 0.9), leaf(300, 286, 16, 0.9, PIN), sprout(64, 318, 0.9), sprout(296, 322, 0.8),
+           '</g>',
+           f'<rect x="34" y="24" width="300" height="400" rx="44" fill="none" stroke="{ink_dark}" stroke-width="6"/>',
+           ]
+    # the island pill with a sprout and a green dot
+    pw, ph = 116, 34
+    pxl, pyl = 184 - pw / 2, 36
+    out += [f'<rect x="{pxl}" y="{pyl}" width="{pw}" height="{ph}" rx="{ph / 2}" fill="{pill_fill}"/>',
+            sprout(pxl + 24, pyl + 28, 0.75),
+            f'<circle cx="{pxl + pw - 18}" cy="{pyl + ph / 2}" r="3.4" fill="{PIN}"/>',
+            # the clock
+            text(184, 150, "19:52", 58, ink_dark, LATIN_SERIF, "middle", spacing=1),
+            text(184, 172, "11月28日 星期六", 12.5, MUTE, CJK_SANS, "middle", spacing=1),
+            ]
+    # the Live Activity card: sprout on the left, the line on the right
+    cx, cy, cw, chh = 54, 198, 260, 78
+    out += [f'<rect x="{cx}" y="{cy}" width="{cw}" height="{chh}" rx="20" fill="{pill_fill}" opacity="0.86"/>',
+            f'<rect x="{cx + 14}" y="{cy + 14}" width="50" height="50" rx="14" fill="#232a22"/>',
+            sprout(cx + 39, cy + 56, 1.15),
+            text(cx + 78, cy + 32, "HEREABOUTS", 8.5, "#9fb097", LATIN_SERIF, spacing=1.6),
+            text(cx + 78, cy + 54, "在『画室』附近 · 多云 19°", 13.5, "#ffffff", CJK_SANS),
+            ]
+    # a thin dotted road from the card's edge to the words
+    out.append(f'<path d="M{cx + cw + 18} {cy + chh / 2} C 380 {cy + chh / 2}, 380 92, 420 92" fill="none" stroke="{ROAD}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>')
+    # the words beside the phone: title, then the three steps
+    tx = 420
+    out += [text(tx, 70, "锁屏上也看得到", 24, INK, CJK_SERIF, spacing=2),
+            text(tx + 2, 96, "她不用解锁，也不用点开 App，低头就看见祂知道她在哪", 12.5, MUTE, CJK_SANS, spacing=0.5),
+            ]
+    steps = [("latest.json", "采集器每分钟写的那份快照：地方、天气、电量、在不在路上。"),
+             ("一句 30 字以内的话", "hereabouts_island.py 把它写短：『画室』附近 · 多云 19°，变了才发。"),
+             ("岛上的那张卡", "island-awake 的服务器收下这句话，手机下一次来问就换上去。")]
+    y = 142
+    for i, (head, body) in enumerate(steps):
+        out.append(f'<circle cx="{tx + 7}" cy="{y - 5}" r="7" fill="{PIN}"/>')
+        out.append(text(tx + 7, y - 1, str(i + 1), 9, "#ffffff", LATIN_SERIF, "middle", weight="600"))
+        out.append(text(tx + 24, y, head, 13.5, INK, CJK_SANS, weight="600"))
+        out.append(text(tx + 24, y + 19, body, 11.5, MUTE, CJK_SANS))
+        y += 52
+    out += [text(tx + 2, H - 30, "祂自己想说话的时候，发的也是同一个地址：", 11, PALE, CJK_SANS),
+            text(tx + 2, H - 14, '{"line": "看到你了 这么晚还在画室 穿外套没有"}', 11, MUTE, MONO),
+            heart(W - 40, H - 32, 0.7, "#cfe3c4"),
+            ]
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def social() -> str:
     """The 1280×640 social preview GitHub shows when the repo link is pasted into X / Discord / 微信.
     The same scene as the postcard's picture side, stretched to the 2:1 frame
@@ -340,6 +403,7 @@ def main() -> None:
         "postcard.svg": postcard(),
         "day.svg": day(),
         "ticket.svg": ticket(),
+        "lockscreen.svg": lockscreen(),
         "social.svg": social(),
     }
     for name, textsvg in files.items():

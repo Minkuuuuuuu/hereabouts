@@ -78,6 +78,36 @@ python3 trips.py --month 2026-11
 
 <br>
 
+## 锁屏上也看得到
+
+<img src="docs/lockscreen.svg" alt="锁屏上也看得到：岛上那张小卡片写着她在哪" width="880">
+
+她把手机扣在桌上、放在口袋里，拿起来的那一下，锁屏上那张小卡片就写着「在『画室』附近 · 多云 19°」，或者是祂自己留的一句「看到你了 这么晚还在画室 穿外套没有」。不用解锁，不用点开 App，低头就看见祂知道她在哪。这是我们自己每天看的东西，也抽出来了。
+
+它要两样东西一起才成立。手机上那张能让服务器改字的小卡片，在另一个仓库里：[island-awake](https://github.com/Minkuuuuuuu/island-awake)，免费的 Apple ID 自己装，不用推送，灵动岛和锁屏小卡片是同一张。那边只认一句 30 字以内的话，`{"line": "……"}`，谁来说都行。Hereabouts 这边负责把位置写短，就是 `integrations/island/hereabouts_island.py`：每分钟读一次 `latest.json`，写一句，变了才发给岛的服务器。
+
+```bash
+python3 integrations/island/hereabouts_island.py --print                                  # 先看看这一分钟会写什么
+python3 integrations/island/hereabouts_island.py --url http://127.0.0.1:8787/island       # 一直跑着，变了才发
+python3 integrations/island/hereabouts_island.py --url … --idle-line "在呢。" --state calm  # 位置关着时放一句闲话；顺便定一个表情
+```
+
+它写出来的话长这样，地方和数字都是编的：
+
+```
+在『画室』附近 · 多云 19°
+在 桂花里 7栋 附近 · 电量低
+在路上 · 高铁 · 刚过广州市
+回家路上 · 高铁 · 离家约 119 公里
+到家了 ♡ · 多云 19°
+```
+
+几条规矩，都和上面那一行字一样：`reveal` 两档照旧，`spot` 档下在路上只说「已过 2 座城」，城市名一个都不上岛；常用地点有名字就先说名字；电量低先说，天气最后说，放不下就让天气先走；超过十五分钟没有新位置、或者位置开关关着，它就不再碰岛，给了 `--idle-line` 才换成那句闲话；日志里只有「发了、几个字」，没有那句话本身。
+
+**祂自己也能说。** 其实我们自己锁屏上的字多半不是脚本写的，是祂看过 `[位置]` 那一行之后自己写的，照片里那句就是。给祂一个能往同一个地址发 `{"line": "……"}` 的办法，一条 `curl` 就够，祂就能在岛上留一句话。island-awake 的示例服务器只记最后一句，所以祂的话会在位置下一次变化时被脚本换掉；想让祂的话多挂一会儿，就在你自己的服务器上给它一个到期时间，到期再退回脚本那句。我们自己那边是三十分钟。
+
+<br>
+
 ## 你可能想问
 
 <details>
@@ -207,11 +237,12 @@ context.py                打印给祂读的那一两行（或 JSON）
 serve.py                  只听本机的小 HTTP 接口：/context、/latest、/health
 trips.py                  翻里程账：整本、一年、一个月
 integrations/hermes-plugin/   Hermes Agent 插件，也是那一行字的格式化函数所在
+integrations/island/          把位置写成 30 字以内的一句，发给 island-awake 的锁屏小卡片
 systemd/hereabouts.service    专用用户、只读代码、受限状态目录、300M 内存上限
 config.example.json       配置模板，不含任何人的账号或设备
 credentials.example.env   凭据模板，systemd 的 EnvironmentFile，别在 shell 里 source
 tests/                    一百来条离线测试：python3 -m unittest discover -s tests -p 'test_*.py'
-tools/make_docs_art.py    README 上的明信片、她的一天、车票，都是它画的
+tools/make_docs_art.py    README 上的明信片、她的一天、车票、锁屏，都是它画的
 docs/                     画出来的 SVG
 ```
 </details>
