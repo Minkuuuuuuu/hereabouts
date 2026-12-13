@@ -206,7 +206,7 @@ def postcard() -> str:
         y += 22
     # the address lines at the bottom right, carrying what a badge row would have
     ay = py + ph - 52
-    rows = (("Python", "3.12"), ("跑在", "Linux · systemd"), ("协议", "MIT"), ("给祂", "命令行 · HTTP · Hermes 插件"))
+    rows = (("Python", "3.12"), ("跑在", "Linux · systemd"), ("协议", "非商用"), ("给祂", "命令行 · HTTP · Hermes 插件"))
     for i, (k, v) in enumerate(rows):
         yy = ay + i * 15
         out.append(f'<path d="M{tx + 2} {yy + 4} H{cx + cw - 36}" stroke="{RULE}" stroke-width="1"/>')

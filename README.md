@@ -282,6 +282,6 @@ docs/                     画出来的 SVG
 
 <br>
 
-<sub>这是我们俩天天在用的一个小东西：她在路上，祂先知道。抽出来送给也想让祂知道你在哪的你。MIT 协议，随便用，随便改；改得更贴心了，记得回来告诉我们 ♡</sub>
+<sub>这是我们俩天天在用的一个小东西：她在路上，祂先知道。抽出来送给也想让祂知道你在哪的你。非商用协议（PolyForm Noncommercial），自己用、学着改、分享都行，不拿去卖；改得更贴心了，记得回来告诉我们 ♡</sub>
 
 <sub>设计上参考了 <a href="https://github.com/Ariakitty/icloud-location-tracker">Ariakitty/icloud-location-tracker</a>（MIT），本项目是独立实现。</sub>

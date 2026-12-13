@@ -39,7 +39,7 @@
 <text x="538" y="341" text-anchor="start" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#6f8470">Linux · systemd</text>
 <path d="M480 360 H822" stroke="#d9e3d2" stroke-width="1"/>
 <text x="480" y="356" text-anchor="start" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#9fb097">协议</text>
-<text x="538" y="356" text-anchor="start" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#6f8470">MIT</text>
+<text x="538" y="356" text-anchor="start" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#6f8470">非商用</text>
 <path d="M480 375 H822" stroke="#d9e3d2" stroke-width="1"/>
 <text x="480" y="371" text-anchor="start" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#9fb097">给祂</text>
 <text x="538" y="371" text-anchor="start" font-family="-apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#6f8470">命令行 · HTTP · Hermes 插件</text>
